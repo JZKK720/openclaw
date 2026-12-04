@@ -1,0 +1,28 @@
+name: prune own ghcr packages
+
+# Temporary wiring test: calls the reusable retention workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: 'really delete'
+        type: boolean
+        default: true
+      grace-hours:
+        description: 'grace window'
+        type: string
+        default: '6'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  retention:
+    uses: JZKK720/ghcr-retention/.github/workflows/reusable-prune.yml@main
+    with:
+      packages: openclaw-docker-e2e-bare,openclaw-docker-e2e-functional,openclaw-live-test,openclaw-dockerfile-smoke
+      keep-waves: '3'
+      grace-hours: ${{ inputs.grace-hours }}
+      delete: ${{ inputs.delete }}
