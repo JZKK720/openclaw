@@ -26,3 +26,5 @@ jobs:
       keep-waves: '3'
       grace-hours: ${{ inputs.grace-hours }}
       delete: ${{ inputs.delete }}
+
+# reindex trigger
